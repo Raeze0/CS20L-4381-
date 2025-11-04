@@ -1,0 +1,95 @@
+students = {
+    # Pre-populated students with a single grade
+    "Alice": 85.0, 
+    "Bob": 92.0, 
+    "Charlie": 78.0,
+    "David": 90.0, 
+    "Emma": 88.0
+}
+
+# Main gradebook function using match-case
+def gradebook(choice):
+    match choice:
+        # View Gradebook
+        case "1":
+            if not students:
+                print("The gradebook is empty.")
+            else:
+                print("Gradebook:")
+                for student, grade in students.items():
+                    grade_str = f"{grade:.0f}" if grade is not None else "No grade"
+                    print(f"{student} -> {grade_str}")
+        # Add Student
+        case "2":
+            if (name := input("Enter the student's name to add: ")) in students:
+                print("Student already exists.")
+            else:
+                students[name] = None 
+                print(f"Student {name} added.")
+        # Update Grades
+        case "3":
+            if (name := input("Enter the student's name to update grades: ")) in students:
+                new_grade = float(input("Enter the new grade: "))
+                old_grade = students[name]
+                students[name] = new_grade
+                if old_grade is not None:
+                    print(f"Updating grade: {name} -> {old_grade:.0f} to {new_grade:.0f}")
+                else:
+                    print(f"Grade {new_grade:.0f} added for {name}.")
+                print("\nUpdated Gradebook:")
+                for student, grade in students.items():
+                    grade_str = f"{grade:.0f}" if grade is not None else "No grade"
+                    print(f"{student} -> {grade_str}")
+            else:
+                print("Student not found.")
+        # Remove Student
+        case "4":
+            if (name := input("Enter the student's name to remove: ")) in students:
+                del students[name]
+                print(f"Student {name} removed.")
+            else:
+                print("Student not found.")
+        # Search Student
+        case "5":
+            if (name := input("Search for student: ")) in students:
+                grade = students[name]
+                if grade is not None:
+                    print(f"{name}'s grade is: {grade:.0f}")
+                else:
+                    print(f"{name} has no grade yet.")
+            else:
+                print("Student not found.")
+        # Top Student (Highest Single Grade)
+        case "6":
+            if not students:
+                print("The gradebook is empty.")
+            else:
+                top_student_name = ""
+                overall_highest_grade = None 
+                for student, grade in students.items():
+                    if grade is not None: 
+                        if overall_highest_grade is None:
+                            overall_highest_grade = grade
+                            top_student_name = student
+                        elif grade > overall_highest_grade:
+                            overall_highest_grade = grade
+                            top_student_name = student
+                if overall_highest_grade is None: 
+                    print("No students have grades yet.")
+                else:
+                    print(f"Top student: {top_student_name} with grade {overall_highest_grade:.0f}")
+        # Exit
+        case "7":
+            print("Exiting the gradebook application...")
+            exit()
+        # Invalid Choice
+        case _:
+            print("Invalid choice. Please enter a number from 1 to 7.")
+
+# Main loop
+while True:
+    choice = input("\n=== Student Gradebook System ===\n" + "1. View Gradebook\n"
+    + "2. Add Student\n" + "3. Update Grades\n" 
+    + "4. Remove Student\n" + "5. Search Student\n" 
+    + "6. Top Student (Highest Single Grade)\n" + "7. Exit\n" + "Choose an option (1-7): ")
+    gradebook(choice)
